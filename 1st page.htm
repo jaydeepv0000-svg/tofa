@@ -1,0 +1,1330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102c2d">
+
+    <title>A Little Christmas Surprise 🎄</title>
+
+    <!--<link rel="stylesheet" href="web.css">-->
+</head>
+
+<style>
+
+   
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #edb6c8;
+    --light-pink: #f8dce5;
+    --gold: #e9c987;
+    --cream: #fff8ed;
+    --green: #102c2d;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #254747 0%,
+            #142f32 55%,
+            #081c22 100%
+        );
+
+    color: var(--cream);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+button {
+    font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: rgba(227, 174, 193, .07);
+    filter: blur(90px);
+    border-radius: 50%;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+
+/* =================================
+   CHRISTMAS LIGHTS
+================================= */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 12px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.light-wire {
+    position: absolute;
+    top: -30px;
+    left: -5%;
+    width: 110%;
+    height: 85px;
+    border-bottom: 2px solid #718c7d;
+    border-radius: 0 0 50% 50%;
+}
+
+.bulb {
+    position: relative;
+    top: 43px;
+    width: 12px;
+    height: 18px;
+    border-radius: 50%;
+    animation: lightGlow 1.5s infinite alternate;
+}
+
+.bulb::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    background: #9cae9e;
+}
+
+.red {
+    background: #ff626b;
+    box-shadow: 0 0 15px #ff626b;
+}
+
+.gold {
+    background: #ffdb80;
+    box-shadow: 0 0 15px #ffdb80;
+    animation-delay: .3s;
+}
+
+.green {
+    background: #7de0a6;
+    box-shadow: 0 0 15px #7de0a6;
+    animation-delay: .6s;
+}
+
+.pink {
+    background: #ff9dc9;
+    box-shadow: 0 0 15px #ff9dc9;
+    animation-delay: .9s;
+}
+
+.blue {
+    background: #8ddaff;
+    box-shadow: 0 0 15px #8ddaff;
+    animation-delay: .4s;
+}
+
+@keyframes lightGlow {
+    from {
+        opacity: .5;
+        filter: brightness(.7);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.6);
+    }
+}
+
+
+/* =================================
+   SNOWFALL
+================================= */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: .75;
+    box-shadow: 0 0 6px rgba(255,255,255,.7);
+
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translate3d(0, -10px, 0);
+    }
+
+    100% {
+        transform: translate3d(45px, 110vh, 0);
+    }
+}
+
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+.main-container {
+    position: relative;
+    min-height: 100svh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 110px 18px 35px;
+}
+
+.page {
+    width: 100%;
+    max-width: 500px;
+    min-height: 500px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    animation: pageAppear .8s ease both;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   WELCOME PAGE
+================================= */
+
+.welcome-text {
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #d6b98c;
+    margin-bottom: 17px;
+}
+
+h1 {
+    color: #f7d9e3;
+    font-size: clamp(27px, 8vw, 43px);
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px rgba(238, 180, 204, .3);
+}
+
+.late-wish {
+    margin-top: 14px;
+    color: #e8cbbd;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   3D GIFT BOX
+================================= */
+
+.gift-area {
+    position: relative;
+    width: 270px;
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gift {
+    position: relative;
+    width: 175px;
+    height: 160px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    animation: giftShake 2.5s ease-in-out infinite;
+    z-index: 3;
+}
+
+@keyframes giftShake {
+    0%, 75%, 100% {
+        transform: rotate(0);
+    }
+
+    78% {
+        transform: rotate(-3deg);
+    }
+
+    81% {
+        transform: rotate(3deg);
+    }
+
+    84% {
+        transform: rotate(-3deg);
+    }
+
+    87% {
+        transform: rotate(0);
+    }
+}
+
+.gift-body {
+    position: absolute;
+    width: 155px;
+    height: 105px;
+    bottom: 5px;
+    left: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #fff3f2,
+        #e8b5c7 55%,
+        #d18fa9
+    );
+
+    border: 1px solid #f8dbe5;
+    box-shadow:
+        inset -12px 0 20px rgba(130, 63, 86, .12),
+        0 20px 35px rgba(0,0,0,.3);
+}
+
+.gift-lid {
+    position: absolute;
+    width: 175px;
+    height: 38px;
+    top: 23px;
+    left: 0;
+    z-index: 4;
+
+    background: linear-gradient(
+        120deg,
+        #fff8f6,
+        #efc7d4,
+        #d994af
+    );
+
+    border: 1px solid #f8e0e7;
+    box-shadow: 0 7px 12px rgba(0,0,0,.15);
+}
+
+.body-ribbon,
+.lid-ribbon {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 27px;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #b77a91,
+        #f9d8df,
+        #bd8198
+    );
+}
+
+.body-ribbon {
+    height: 105px;
+    top: 0;
+}
+
+.lid-ribbon {
+    top: 0;
+}
+
+.bow {
+    position: absolute;
+    left: 50%;
+    top: -25px;
+    transform: translateX(-50%);
+    width: 75px;
+    height: 35px;
+    z-index: 5;
+}
+
+.bow span {
+    position: absolute;
+    width: 39px;
+    height: 27px;
+    border: 8px solid #d99bb1;
+    top: 0;
+    border-radius: 50% 50% 10% 50%;
+    box-shadow: inset 0 0 5px #fff;
+}
+
+.bow span:first-child {
+    left: 0;
+    transform: rotate(25deg);
+}
+
+.bow span:last-child {
+    right: 0;
+    transform: rotate(65deg) scaleX(-1);
+}
+
+.gift-shadow {
+    position: absolute;
+    width: 185px;
+    height: 18px;
+    bottom: -4px;
+    left: -5px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.3);
+    filter: blur(10px);
+    z-index: -1;
+}
+
+
+/* TAP TEXT */
+
+.tap-text {
+    position: absolute;
+    right: -5px;
+    top: 55px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #f5c7d5;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    animation: tapMove 1.3s infinite;
+}
+
+.tap-arrow {
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+@keyframes tapMove {
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+.bottom-hint {
+    margin-top: 35px;
+    color: #c3c9b8;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   CAT PAGE
+================================= */
+
+.cat-heading {
+    font-size: 24px;
+    color: #f6d8e2;
+    font-weight: normal;
+    margin: 10px 0 25px;
+}
+
+.cat-stage {
+    width: 280px;
+    height: 270px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cat-glow {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    background: rgba(237, 182, 200, .12);
+    border-radius: 50%;
+    filter: blur(35px);
+}
+
+.dancing-cat {
+    position: relative;
+    width: 240px;
+    height: 250px;
+    object-fit: contain;
+    z-index: 3;
+    animation: catBounce .6s ease-in-out infinite alternate;
+}
+
+@keyframes catBounce {
+    from {
+        transform: translateY(3px) rotate(-2deg);
+    }
+
+    to {
+        transform: translateY(-9px) rotate(2deg);
+    }
+}
+
+/* Fallback if the GIF is missing */
+
+.cat-fallback {
+    display: none;
+    position: relative;
+    z-index: 3;
+    font-size: 100px;
+    animation: catBounce .6s infinite alternate;
+}
+
+.cat-fallback small {
+    display: block;
+    font-size: 12px;
+    color: #f4d5df;
+}
+
+.santa-hat {
+    position: absolute;
+    top: -15px;
+    right: 0;
+    font-size: 38px;
+}
+
+.cat-sparkle {
+    position: absolute;
+    color: #f7d48e;
+    font-size: 23px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+.sparkle-one {
+    top: 25px;
+    left: 15px;
+}
+
+.sparkle-two {
+    right: 15px;
+    top: 80px;
+}
+
+.sparkle-three {
+    bottom: 25px;
+    left: 25px;
+}
+
+@keyframes sparkle {
+    to {
+        opacity: .3;
+        transform: scale(.7) rotate(90deg);
+    }
+}
+
+.cat-caption {
+    color: #e8c6cf;
+    margin: 12px 0 25px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+.main-button,
+.back-button {
+    border: 1px solid rgba(239, 199, 153, .7);
+    background: linear-gradient(
+        135deg,
+        #e9c5ce,
+        #d99bb0
+    );
+
+    color: #49313a;
+    padding: 14px 38px;
+    border-radius: 40px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(0,0,0,.2);
+    transition: .3s;
+}
+
+.main-button:hover,
+.back-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(236, 179, 202, .25);
+}
+
+.music-note {
+    margin-top: 20px;
+    font-size: 11px;
+    color: #b9c7b9;
+    letter-spacing: 2px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =================================
+   LETTER PAGE
+================================= */
+
+.letter-heading {
+    font-size: 27px;
+    font-weight: normal;
+    color: #f6d8e2;
+    margin-bottom: 35px;
+}
+
+.letter-scene {
+    width: 100%;
+    max-width: 340px;
+    height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.envelope {
+    width: 290px;
+    height: 190px;
+    position: relative;
+    transform: translateY(25px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #c98f86;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: #d7a59b;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    background: #f0c8ba;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 6;
+}
+
+.wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 85px;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 38px;
+    background: #a94f53;
+    color: #f6d8c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 8;
+    box-shadow: 0 3px 8px rgba(0,0,0,.2);
+    transition: opacity .3s;
+}
+
+.letter-paper {
+    position: absolute;
+    width: 270px;
+    min-height: 300px;
+    left: 10px;
+    bottom: 10px;
+
+    background:
+        linear-gradient(135deg, #fffdf4, #f4e6cf);
+
+    color: #635047;
+    border-radius: 3px;
+    padding: 18px;
+    z-index: 3;
+
+    opacity: 0;
+    transform: translateY(0) scale(.92);
+    transition:
+        transform 1.3s cubic-bezier(.2,.8,.2,1),
+        opacity .5s;
+    box-shadow: 0 5px 25px rgba(0,0,0,.25);
+}
+
+.paper-content {
+    font-family: Georgia, serif;
+    text-align: left;
+}
+
+.paper-decoration {
+    text-align: center;
+    color: #b78b64;
+    letter-spacing: 7px;
+    margin-bottom: 8px;
+}
+
+.paper-content h3 {
+    text-align: center;
+    color: #9e626b;
+    font-size: 17px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.paper-divider {
+    height: 1px;
+    background: #d6b69c;
+    margin-bottom: 13px;
+}
+
+.paper-content p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #594941;
+    overflow-wrap: anywhere;
+}
+
+.paper-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #a66d72;
+    margin-top: 15px;
+}
+
+/* Unwrapping animation */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .wax-seal {
+    opacity: 0;
+}
+
+.envelope.open .letter-paper {
+    opacity: 1;
+    transform: translateY(-105px) scale(1);
+    z-index: 7;
+}
+
+.letter-bottom {
+    color: #eac8d1;
+    font-size: 13px;
+    margin-top: 12px;
+    letter-spacing: .5px;
+}
+
+.back-button {
+    margin-top: 20px;
+    padding: 11px 27px;
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+
+    .main-container {
+        padding-top: 100px;
+        padding-bottom: 25px;
+    }
+
+    .welcome-text {
+        margin-bottom: 35px;
+    }
+
+    .gift-area {
+        transform: scale(.92);
+    }
+
+    .cat-heading {
+        font-size: 20px;
+    }
+
+    .cat-stage {
+        transform: scale(.9);
+        margin: -10px 0;
+    }
+
+    .letter-scene {
+        transform: scale(.95);
+    }
+
+    .paper-content p {
+        font-size: 12px;
+        line-height: 1.75;
+    }
+}
+
+@media (max-height: 700px) {
+    .main-container {
+        padding-top: 95px;
+    }
+
+    .welcome-text {
+        margin-bottom: 15px;
+    }
+
+    .gift-area {
+        transform: scale(.82);
+        margin: -12px 0;
+    }
+
+    .letter-scene {
+        transform: scale(.82);
+        margin: -20px 0;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+</style>
+
+<body>
+
+    <!-- Christmas Background -->
+    <div class="background-glow"></div>
+
+    <!-- Hanging Christmas Lights -->
+    <div class="lights">
+        <div class="light-wire"></div>
+
+        <span class="bulb red"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb green"></span>
+        <span class="bulb pink"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb gold"></span>
+        <span class="bulb red"></span>
+        <span class="bulb green"></span>
+        <span class="bulb pink"></span>
+        <span class="bulb blue"></span>
+    </div>
+
+    <!-- Snow -->
+    <div id="snow-container"></div>
+
+    <main class="main-container">
+
+        <!-- FIRST PAGE -->
+        <section id="welcome-page" class="page active">
+
+            <div class="welcome-text">
+                <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
+
+                <h1>MERRY KUSURIMUS</h1>
+
+                <p class="late-wish">
+                    Sorry late wish ho gya 🤍
+                </p>
+            </div>
+
+            <!-- Gift Box -->
+            <div class="gift-area">
+
+                <div class="tap-text">
+                    <span>tap it</span>
+                    <span class="tap-arrow">↘</span>
+                </div>
+
+                <button
+                    class="gift"
+                    id="gift-button"
+                    aria-label="Open your Christmas gift"
+                >
+
+                    <div class="gift-lid">
+                        <div class="ribbon lid-ribbon"></div>
+                        <div class="bow">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="gift-body">
+                        <div class="ribbon body-ribbon"></div>
+                    </div>
+
+                    <div class="gift-shadow"></div>
+
+                </button>
+
+            </div>
+
+            <p class="bottom-hint">
+                There's something special inside for you ✨
+            </p>
+
+        </section>
+
+
+        <!-- SECOND PAGE -->
+        <section id="surprise-page" class="page">
+
+            <p class="eyebrow">YOUR LITTLE SURPRISE IS HERE</p>
+
+            <h2 class="cat-heading">
+                Someone came to celebrate! 🐾
+            </h2>
+
+            <div class="cat-stage">
+
+                <div class="cat-glow"></div>
+
+                <!-- Add your dancing-cat.gif in assets -->
+                <img
+                    src="christmas-cat-cat-dance.gif"
+                    class="dancing-cat"
+                    alt="A cute cat dancing in a Santa hat"
+                    id="cat-image"
+                >
+
+                <div class="cat-fallback" id="cat-fallback">
+                    <span>🐈</span>
+                    <span class="santa-hat">🎅</span>
+                    <small>Our little Christmas dancer!</small>
+                </div>
+
+                <div class="cat-sparkle sparkle-one">✦</div>
+                <div class="cat-sparkle sparkle-two">✧</div>
+                <div class="cat-sparkle sparkle-three">✦</div>
+
+            </div>
+
+            <p class="cat-caption">
+                A little dance by our dancer
+            </p>
+
+            <button id="letter-button" class="main-button hidden">
+                Click Me ✨
+            </button>
+
+
+        </section>
+
+
+        <!-- THIRD PAGE -->
+        <section id="letter-page" class="page">
+
+            <p class="eyebrow">A LETTER JUST FOR YOU</p>
+
+            <h2 class="letter-heading">A little note 💌</h2>
+
+            <div class="letter-scene">
+
+                <!-- Letter Envelope -->
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <article class="letter-paper" id="letter-paper">
+
+                        <div class="paper-content">
+
+                            <div class="paper-decoration">❄ ✦ ❄</div>
+
+                            <h3>Merry Kusurimus</h3>
+
+                            <div class="paper-divider"></div>
+
+                            <p>
+                                Hii😊, Merry Christmas🎅🎄 and
+                                advance Happy New Year🎊👏.
+                                I wish🤞🍀 ki tum daatt dikhake
+                                haste raho👌😊. Hamesha oma🐖
+                                ke jese chilla chillla krr
+                                haso😊, kush raho👌. Pet
+                                bharke🤑 kana kate raho. 😊.
+                                Many Wishes🍀...
+                            </p>
+
+                            <div class="paper-footer">
+                                Last time pani kab piya tha?🤨
+                                <br>
+                                pani piyo jao🚿
+                                <br>
+                                Be Hydrated😊 ✨
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-flap"></div>
+
+                    <div class="wax-seal">♥</div>
+
+                </div>
+
+            </div>
+
+            <p class="letter-bottom hidden" id="back-message">
+                Back krna chaho to kr sakte ho😊
+            </p>
+
+            <button id="back-button" class="back-button hidden">
+                ↶ Go Back
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- Christmas Music -->
+    <audio
+        id="christmas-music"
+        src="JINGLE BELLS instrumental, piano, with lyrics-tmp.mp3"
+        loop
+        preload="auto">
+    </audio>
+
+
+    <script>
+      
+/* =================================
+   ELEMENTS
+================================= */
+
+const giftButton = document.getElementById("gift-button");
+
+const welcomePage = document.getElementById("welcome-page");
+const surprisePage = document.getElementById("surprise-page");
+const letterPage = document.getElementById("letter-page");
+
+const letterButton = document.getElementById("letter-button");
+
+const envelope = document.getElementById("envelope");
+
+const backMessage = document.getElementById("back-message");
+const backButton = document.getElementById("back-button");
+
+const music = document.getElementById("christmas-music");
+
+const snowContainer = document.getElementById("snow-container");
+
+const catImage = document.getElementById("cat-image");
+const catFallback = document.getElementById("cat-fallback");
+
+
+/* =================================
+   SNOW ANIMATION
+================================= */
+
+function createSnow() {
+
+    const totalSnowflakes = 75;
+
+    for (let i = 0; i < totalSnowflakes; i++) {
+
+        const snow = document.createElement("span");
+
+        snow.className = "snowflake";
+
+        const size = Math.random() * 4 + 2;
+
+        snow.style.width = size + "px";
+        snow.style.height = size + "px";
+
+        snow.style.left = Math.random() * 100 + "%";
+
+        snow.style.animationDuration =
+            (Math.random() * 8 + 6) + "s";
+
+        snow.style.animationDelay =
+            (Math.random() * -14) + "s";
+
+        snowContainer.appendChild(snow);
+    }
+}
+
+createSnow();
+
+
+/* =================================
+   CAT IMAGE FALLBACK
+================================= */
+
+catImage.addEventListener("error", () => {
+
+    catImage.style.display = "none";
+
+    catFallback.style.display = "block";
+
+});
+
+
+/* =================================
+   PAGE TRANSITION
+================================= */
+
+function showPage(page) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    page.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =================================
+   PAPER RUSTLING SOUND
+   Generated using Web Audio API
+================================= */
+
+let audioContext;
+
+function playPaperSound() {
+
+    try {
+
+        const AudioContext =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContext) return;
+
+        if (!audioContext) {
+            audioContext = new AudioContext();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const duration = 1.1;
+
+        const buffer = audioContext.createBuffer(
+            1,
+            audioContext.sampleRate * duration,
+            audioContext.sampleRate
+        );
+
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < data.length; i++) {
+
+            const fade = 1 - (i / data.length);
+
+            data[i] =
+                (Math.random() * 2 - 1) * fade;
+        }
+
+        const source = audioContext.createBufferSource();
+
+        source.buffer = buffer;
+
+        const filter = audioContext.createBiquadFilter();
+
+        filter.type = "bandpass";
+        filter.frequency.value = 1800;
+        filter.Q.value = 0.6;
+
+        const gain = audioContext.createGain();
+
+        gain.gain.setValueAtTime(
+            0.0001,
+            audioContext.currentTime
+        );
+
+        gain.gain.linearRampToValueAtTime(
+            0.18,
+            audioContext.currentTime + 0.1
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            audioContext.currentTime + duration
+        );
+
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioContext.destination);
+
+        source.start();
+
+    } catch (error) {
+
+        console.log("Paper sound unavailable:", error);
+
+    }
+}
+
+
+/* =================================
+   FIRST PAGE: OPEN GIFT
+================================= */
+
+let giftOpened = false;
+
+giftButton.addEventListener("click", async () => {
+
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    giftButton.style.animation = "none";
+
+    giftButton.style.transform = "scale(1.2)";
+
+    giftButton.style.opacity = "0";
+
+    // Start Christmas music after user interaction
+    try {
+
+        music.volume = 0.35;
+
+        await music.play();
+
+    } catch (error) {
+
+        console.log("Music could not autoplay:", error);
+
+    }
+
+    setTimeout(() => {
+
+        showPage(surprisePage);
+
+        letterButton.classList.remove("hidden");
+
+    }, 650);
+
+});
+
+
+/* =================================
+   SECOND PAGE: SHOW LETTER
+================================= */
+
+let letterOpened = false;
+
+letterButton.addEventListener("click", () => {
+
+    if (letterOpened) return;
+
+    letterOpened = true;
+
+    showPage(letterPage);
+
+    // Play paper unwrapping sound
+    playPaperSound();
+
+    // Open envelope after a short pause
+    setTimeout(() => {
+
+        envelope.classList.add("open");
+
+    }, 300);
+
+    // Show final message after 10 seconds
+    setTimeout(() => {
+
+        backMessage.classList.remove("hidden");
+
+        backButton.classList.remove("hidden");
+
+    }, 10000);
+
+});
+
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+backButton.addEventListener("click", () => {
+
+    music.pause();
+
+    music.currentTime = 0;
+
+    envelope.classList.remove("open");
+
+    backMessage.classList.add("hidden");
+
+    backButton.classList.add("hidden");
+
+    letterButton.classList.add("hidden");
+
+    letterOpened = false;
+    giftOpened = false;
+
+    giftButton.style.animation = "";
+    giftButton.style.transform = "";
+    giftButton.style.opacity = "";
+
+    showPage(welcomePage);
+
+});
+
+    </script>
+
+</body>
+</html>
